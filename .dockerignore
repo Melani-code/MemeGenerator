@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/
+*.pdf
+*.docx

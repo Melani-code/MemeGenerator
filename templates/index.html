@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meme Generator</title>
+
+    <!-- Povezava s CSS datoteko preko Flask funkcije -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Naslov aplikacije -->
+        <header>
+            <span class="badge">PYTHON · FLASK · DOCKER</span>
+            <h1>Meme Generator</h1>
+            <p>Izberi sliko, dodaj besedilo in ustvari svoj meme.</p>
+        </header>
+
+        <!-- Obrazec za pošiljanje slike in besedila -->
+        <form method="POST" enctype="multipart/form-data">
+
+            <label for="slika">Izberi sliko</label>
+
+            <input type="file"
+                   id="slika"
+                   name="slika"
+                   accept="image/jpeg,image/png"
+                   required>
+
+            <small>Dovoljeni formati: JPG, PNG. Omejitev: 10 MB.</small>
+
+            <!-- Vnos zgornjega besedila -->
+            <label for="zgornji_tekst">Zgornje besedilo</label>
+
+            <input type="text"
+                   id="zgornji_tekst"
+                   name="zgornji_tekst"
+                   maxlength="100"
+                   placeholder="Ko moja koda končno deluje ...">
+
+            <!-- Vnos spodnjega besedila -->
+            <label for="spodnji_tekst">Spodnje besedilo</label>
+
+            <input type="text"
+                   id="spodnji_tekst"
+                   name="spodnji_tekst"
+                   maxlength="100"
+                   placeholder="... ampak ne vem zakaj.">
+
+            <button type="submit">Generiraj meme</button>
+
+        </form>
+
+        <!-- Prikaz napake, če obdelava ni uspešna -->
+        {% if napaka %}
+            <div class="napaka">
+                {{ napaka }}
+            </div>
+        {% endif %}
+
+        <!-- Prikaz generiranega mema -->
+        {% if meme %}
+            <section class="rezultat">
+
+                <h2>Tvoj meme je pripravljen!</h2>
+
+                <img src="data:image/png;base64,{{ meme }}"
+                     alt="Generiran meme">
+
+                <!-- Dodatna možnost prenosa slike -->
+                <a class="download"
+                   href="data:image/png;base64,{{ meme }}"
+                   download="meme.png">
+                    Prenesi meme
+                </a>
+
+            </section>
+        {% endif %}
+
+        <footer>
+            Razvoj programske opreme | Meme Generator
+        </footer>
+
+    </main>
+
+</body>
+</html>

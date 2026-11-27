@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Razvojna okolja
+.vscode/
+.idea/
+
+# Okoljske spremenljivke
+.env
+
+# Poročilo
+*.pdf
+*.docx

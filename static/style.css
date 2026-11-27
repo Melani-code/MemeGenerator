@@ -1,0 +1,165 @@
+/* Osnovne nastavitve vseh elementov */
+* {
+    box-sizing: border-box;
+}
+
+/* Ozadje in osnovna pisava */
+body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f3ff;
+    color: #252339;
+}
+
+/* Glavni vsebnik aplikacije */
+.container {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 40px;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Naslov aplikacije */
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #ede9fe;
+    color: #6d28d9;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: 38px;
+    margin: 20px 0 10px;
+}
+
+header p {
+    color: #777487;
+    line-height: 1.6;
+}
+
+/* Spletni obrazec */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Vnosna polja */
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dddbea;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #faf9ff;
+}
+
+input:focus {
+    outline: 2px solid #8b5cf6;
+}
+
+input[type="file"] {
+    padding: 25px 15px;
+    border: 2px dashed #c4b5fd;
+    cursor: pointer;
+}
+
+small {
+    color: #777487;
+    font-size: 12px;
+}
+
+/* Gumb za generiranje mema */
+button {
+    margin-top: 15px;
+    padding: 16px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #6d28d9;
+}
+
+/* Prikaz generiranega mema */
+.rezultat {
+    margin-top: 35px;
+    text-align: center;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 25px;
+}
+
+.rezultat img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 12px;
+}
+
+/* Gumb za prenos mema */
+.download {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #ede9fe;
+    color: #6d28d9;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.download:hover {
+    background: #ddd6fe;
+}
+
+/* Prikaz napak */
+.napaka {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 10px;
+}
+
+/* Noga spletne strani */
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #9995a8;
+    font-size: 12px;
+}
+
+/* Prilagoditev za manjše zaslone */
+@media (max-width: 600px) {
+    .container {
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
