@@ -1,0 +1,19 @@
+# Ime GitHub Actions workflowa.
+name: Docker Build
+
+# Workflow se izvede ob vsakem pushu.
+on: [push]
+
+jobs:
+  build:
+    # Uporabimo virtualno okolje Ubuntu.
+    runs-on: ubuntu-latest
+
+    steps:
+      # Prenesemo izvorno kodo iz repozitorija.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Preverimo gradnjo Docker slike.
+      - name: Build Docker image
+        run: docker build -t meme-generator .
